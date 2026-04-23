@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard — CAPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #1a1714;
+    --ink-soft:   #4a4643;
+    --ink-muted:  #8a8784;
+    --paper:      #f9f7f4;
+    --paper-warm: #f2ede6;
+    --paper-deep: #ebe4d9;
+    --card:       #ffffff;
+    --border:     #e4ddd4;
+    --blue:       #2c4a7c;
+    --blue-light: #dce6f5;
+    --blue-mid:   #93b8e8;
+    --green:      #2d6a4f;
+    --green-light:#d8ede4;
+    --gold:       #b8963e;
+    --gold-light: #f5ead0;
+    --amber:      #b45309;
+    --amber-light:#fef3c7;
+    --rust:       #8b3a2a;
+    --rust-light: #faeae6;
+    --violet:     #4a3272;
+    --violet-light:#ede8f5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ─── NAV ─────────────────────────────────────── */
+  nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); line-height: 1.35;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+    font-size: 13px; color: var(--ink-soft);
+  }
+  .nav-links li { cursor: pointer; transition: color .15s; }
+  .nav-links li:hover { color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: 6px; }
+  .nav-icon {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--ink-muted); transition: all .15s;
+  }
+  .nav-icon:hover { background: var(--paper-warm); color: var(--ink); }
+  .nav-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--ink); display: flex; align-items: center;
+    justify-content: center; cursor: pointer; color: white;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  }
+
+  /* ─── HERO HEADER ─────────────────────────────── */
+  .hero {
+    background: var(--ink);
+    padding: 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Decorative mandala-like ring behind content */
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .hero-deco {
+    position: absolute;
+    right: 60px; top: 50%;
+    transform: translateY(-50%);
+    width: 200px; height: 200px;
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 36px 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-left {}
+  .hero-greeting {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); font-weight: 500; margin-bottom: 6px;
+  }
+  .hero-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 30px; font-weight: 400;
+    letter-spacing: -0.02em; color: #fff;
+    margin-bottom: 10px; line-height: 1.2;
+  }
+  .hero-name em { font-style: italic; color: rgba(255,255,255,0.65); }
+  .hero-meta {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-meta-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: rgba(255,255,255,0.45);
+  }
+  .hero-meta-item strong { color: rgba(255,255,255,0.75); font-weight: 500; }
+
+  /* Cert progress in hero */
+  .hero-right {
+    display: flex; align-items: center; gap: 28px; flex-shrink: 0;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat-value {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 28px; letter-spacing: -0.02em;
+    line-height: 1; margin-bottom: 4px;
+  }
+  .hero-stat-value.lc { color: var(--blue-mid); }
+  .hero-stat-value.sp { color: #7ecba4; }
+  .hero-stat-label {
+    font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); font-weight: 500;
+  }
+  .hero-stat-sub {
+    font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 2px;
+  }
+
+  .hero-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.1); }
+
+  .hero-cert {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .cert-ring-lg { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+  .cert-ring-lg svg { transform: rotate(-90deg); }
+  .cert-ring-lg-inner {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .cert-pct {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px; color: var(--gold); line-height: 1;
+  }
+  .cert-pct-label { font-size: 9px; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; margin-top: 1px; }
+
+  .hero-cert-text {}
+  .hero-cert-title { font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .hero-cert-val { font-size: 13px; color: rgba(255,255,255,0.75); font-weight: 500; margin-bottom: 2px; }
+  .hero-cert-sub { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-top: 14px;
+    padding: 8px 16px; border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.7);
+    font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: all .15s;
+    text-decoration: none;
+  }
+  .hero-cta:hover { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25); }
+
+  /* ─── MEMBERSHIP NUDGE ───────────────────────── */
+  .membership-nudge {
+    background: var(--gold-light);
+    border-bottom: 1px solid #e8d5a0;
+    padding: 10px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nudge-left { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #7a5c1e; }
+  .nudge-left strong { font-weight: 600; }
+  .nudge-btn {
+    padding: 6px 14px; border-radius: 6px;
+    background: var(--gold); color: #fff;
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; transition: opacity .15s;
+  }
+  .nudge-btn:hover { opacity: 0.88; }
+
+  /* ─── MAIN LAYOUT ─────────────────────────────── */
+  .main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 36px 40px 80px;
+  }
+
+  /* ─── CONTINUE BANNER ─────────────────────────── */
+  .continue-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 36px;
+    box-shadow: 0 1px 4px rgba(26,23,20,0.06);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow .2s;
+  }
+  .continue-banner:hover { box-shadow: 0 4px 16px rgba(26,23,20,0.1); }
+  .continue-banner::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--blue); border-radius: 4px 0 0 4px;
+  }
+  .continue-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--blue); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0; color: #fff;
+  }
+  .continue-meta { flex: 1; }
+  .continue-eyebrow {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--blue); font-weight: 600; margin-bottom: 3px;
+  }
+  .continue-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 17px; font-weight: 400; color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .continue-sub { font-size: 12px; color: var(--ink-muted); }
+  .continue-progress {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;
+  }
+  .continue-pct { font-size: 13px; font-weight: 600; color: var(--blue); }
+  .progress-bar-sm {
+    width: 120px; height: 5px; background: var(--blue-light);
+    border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill-sm { height: 100%; background: var(--blue); border-radius: 99px; }
+  .continue-arrow {
+    color: var(--ink-muted); flex-shrink: 0;
+    transition: transform .2s;
+  }
+  .continue-banner:hover .continue-arrow { transform: translateX(3px); color: var(--blue); }
+
+  /* ─── TWO-COLUMN LAYOUT ───────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+
+  /* ─── SECTION LABEL ───────────────────────────── */
+  .section-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-muted); font-weight: 600;
+    margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .section-label a {
+    font-size: 11px; color: var(--blue); text-decoration: none;
+    letter-spacing: 0.04em; font-weight: 500;
+  }
+  .section-label a:hover { text-decoration: underline; }
+
+  /* ─── UPCOMING LECTURES ───────────────────────── */
+  .lectures-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .lecture-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all .18s;
+    box-shadow: 0 1px 3px rgba(26,23,20,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .lecture-card:hover { box-shadow: 0 4px 14px rgba(26,23,20,0.09); transform: translateY(-1px); }
+
+  .lecture-card.today { border-color: #c9d9f0; }
+  .lecture-card.today::after {
+    content: 'TODAY';
+    position: absolute; top: 10px; right: 14px;
+    font-size: 9px; letter-spacing: 0.1em; font-weight: 700;
+    color: var(--blue); background: var(--blue-light);
+    padding: 2px 7px; border-radius: 99px;
+  }
+
+  .lecture-date-block {
+    width: 44px; flex-shrink: 0; text-align: center;
+  }
+  .lecture-month {
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-muted); font-weight: 600; margin-bottom: 1px;
+  }
+  .lecture-day {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px; line-height: 1; color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .lecture-card.today .lecture-day { color: var(--blue); }
+
+  .lecture-divider { width: 1px; height: 40px; background: var(--border); flex-shrink: 0; }
+
+  .lecture-info { flex: 1; }
+  .lecture-title { font-weight: 500; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+  .lecture-meta { display: flex; align-items: center; gap: 12px; }
+  .lecture-meta-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-muted); }
+
+  .lecture-time-block { text-align: right; flex-shrink: 0; }
+  .lecture-time { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+  .lecture-duration { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+  /* ─── SIDEBAR: QUICK STATS ────────────────────── */
+  .sidebar {}
+
+  .stats-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(26,23,20,0.05);
+    margin-bottom: 16px;
+  }
+
+  .stats-card-header {
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-muted); font-weight: 600;
+  }
+
+  .stat-row {
+    padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row-left { display: flex; align-items: center; gap: 10px; }
+  .stat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .stat-name { font-size: 13px; color: var(--ink-soft); }
+  .stat-value { font-family: 'Libre Baskerville', serif; font-size: 18px; letter-spacing: -0.01em; }
+  .stat-value.lc { color: var(--blue); }
+  .stat-value.sp { color: var(--green); }
+  .stat-sub { font-size: 10px; color: var(--ink-muted); margin-top: 1px; text-align: right; }
+
+  .see-all-link {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 12px;
+    font-size: 12px; font-weight: 500; color: var(--blue);
+    text-decoration: none; cursor: pointer;
+    border-top: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .see-all-link:hover { background: var(--paper-warm); }
+
+  /* Calendar-style upcoming */
+  .mini-schedule { display: flex; flex-direction: column; }
+  .mini-event {
+    padding: 11px 18px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: background .15s;
+  }
+  .mini-event:last-child { border-bottom: none; }
+  .mini-event:hover { background: var(--paper); }
+  .mini-event-date {
+    width: 34px; text-align: center; flex-shrink: 0;
+  }
+  .mini-event-mo { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+  .mini-event-day { font-family: 'Libre Baskerville', serif; font-size: 18px; color: var(--ink); line-height: 1; }
+  .mini-event-info { flex: 1; }
+  .mini-event-title { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 1px; }
+  .mini-event-meta { font-size: 11px; color: var(--ink-muted); }
+  .mini-event-time { font-size: 12px; font-weight: 600; color: var(--ink-soft); flex-shrink: 0; }
+
+  /* ─── COURSES ─────────────────────────────────── */
+  .courses-section {}
+
+  .course-tabs {
+    display: flex; align-items: center; gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .course-tab {
+    padding: 10px 18px 11px;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink-muted); cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all .15s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .course-tab:hover { color: var(--ink); }
+  .course-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+  .tab-count {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 18px; padding: 0 5px;
+    border-radius: 99px; font-size: 10px; font-weight: 600;
+    background: var(--paper-warm); color: var(--ink-muted);
+  }
+  .course-tab.active .tab-count { background: var(--ink); color: #fff; }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .course-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all .2s;
+    box-shadow: 0 1px 3px rgba(26,23,20,0.05);
+  }
+  .course-card:hover { box-shadow: 0 6px 20px rgba(26,23,20,0.1); transform: translateY(-2px); }
+
+  .course-thumb {
+    height: 100px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  /* Per-type color schemes */
+  .course-thumb.core {
+    background: linear-gradient(135deg, #1e3558 0%, #2c4a7c 100%);
+  }
+  .course-thumb.seminar {
+    background: linear-gradient(135deg, #1e4035 0%, #2d6a4f 100%);
+  }
+  .course-thumb.workshop {
+    background: linear-gradient(135deg, #5a2d0c 0%, #8b3a2a 100%);
+  }
+  .course-thumb.elective {
+    background: linear-gradient(135deg, #2e1f4a 0%, #4a3272 100%);
+  }
+
+  /* Decorative circle in thumb */
+  .course-thumb::before {
+    content: ''; position: absolute;
+    right: -20px; top: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .course-thumb::after {
+    content: ''; position: absolute;
+    right: -5px; top: -5px;
+    width: 65px; height: 65px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .course-thumb-icon {
+    color: rgba(255,255,255,0.2);
+    position: relative; z-index: 1;
+  }
+
+  .course-type-badge {
+    position: absolute; bottom: 10px; left: 12px;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 99px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9);
+    backdrop-filter: blur(4px);
+  }
+
+  .course-body { padding: 14px 16px 16px; }
+  .course-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 14px; font-weight: 400; color: var(--ink);
+    margin-bottom: 4px; line-height: 1.35;
+  }
+  .course-instructor {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--ink-muted); margin-bottom: 14px;
+  }
+  .course-progress-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .course-progress-bar {
+    flex: 1; height: 4px; background: var(--paper-warm); border-radius: 99px; overflow: hidden;
+  }
+  .course-progress-fill { height: 100%; border-radius: 99px; }
+  .fill-core { background: var(--blue); }
+  .fill-seminar { background: var(--green); }
+  .fill-workshop { background: var(--rust); }
+  .fill-elective { background: var(--violet); }
+
+  .course-pct {
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .pct-core { color: var(--blue); }
+  .pct-seminar { color: var(--green); }
+  .pct-workshop { color: var(--rust); }
+  .pct-elective { color: var(--violet); }
+
+  .load-more-wrap { margin-top: 20px; text-align: center; }
+  .load-more-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 22px; border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card); color: var(--ink-soft);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all .15s;
+  }
+  .load-more-btn:hover { border-color: var(--ink-soft); color: var(--ink); background: var(--paper-warm); }
+
+  /* ─── PAGE LOAD ANIMATIONS ────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner    { animation: fadeUp .4s ease both; }
+  .continue-banner { animation: fadeUp .4s .08s ease both; }
+  .two-col       { animation: fadeUp .4s .14s ease both; }
+  .courses-section { animation: fadeUp .4s .2s ease both; }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 40px 40px;
+  }
+  .footer-inner {
+    max-width: 1060px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px;
+  }
+  .fb { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .fd { font-size: 12px; color: var(--ink-muted); line-height: 1.75; font-weight: 300; }
+  .fct { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+  .fl { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .fl li { font-size: 12px; color: var(--ink-muted); cursor: pointer; }
+  .fl li:hover { color: var(--ink); text-decoration: underline; }
+  .fc { font-size: 12px; color: var(--ink-muted); line-height: 1.9; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────── -->
+<nav>
+  <div class="nav-brand">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="8"   stroke="#1a1714" stroke-width="1.2"/>
+      <circle cx="10" cy="10" r="4"   stroke="#1a1714" stroke-width="1.2"/>
+      <circle cx="10" cy="10" r="1.5" fill="#1a1714"/>
+    </svg>
+    Centre of Analytical<br>Psychology Singapore
+  </div>
+  <ul class="nav-links">
+    <li>Courses ▾</li>
+    <li>About</li>
+    <li>Analytical Psychology ▾</li>
+    <li>Contact</li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2a3 3 0 013 3c0 3-1.5 5-3 6C6.5 10 5 8 5 5a3 3 0 013-3z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="5" r="1" fill="currentColor"/></svg>
+    </div>
+    <div class="nav-avatar">SA</div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<div class="hero">
+  <svg class="hero-deco" viewBox="0 0 200 200" fill="none">
+    <circle cx="100" cy="100" r="90" stroke="white" stroke-width="1"/>
+    <circle cx="100" cy="100" r="60" stroke="white" stroke-width="1"/>
+    <circle cx="100" cy="100" r="30" stroke="white" stroke-width="1"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="0.5"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="0.5"/>
+    <line x1="27" y1="27" x2="173" y2="173" stroke="white" stroke-width="0.5"/>
+    <line x1="173" y1="27" x2="27" y2="173" stroke="white" stroke-width="0.5"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-greeting">Good morning</div>
+      <div class="hero-name">Sarah <em>Andersen</em></div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M1 5h10M4 1v2M8 1v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <span>Year <strong>2</strong> of programme</span>
+        </div>
+        <div class="hero-meta-item">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.1"/><path d="M6 3.5v3L8 8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <span>Next lecture <strong>Oct 24</strong></span>
+        </div>
+        <div class="hero-meta-item">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="6" cy="4" r="2.5" stroke="currentColor" stroke-width="1.1"/></svg>
+          <span><strong>6</strong> active courses</span>
+        </div>
+      </div>
+      <a class="hero-cta" href="#">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="2" width="10" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 6.5h5M6.5 4v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        View Training Hours
+      </a>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="hero-stat-value lc">225h</div>
+        <div class="hero-stat-label">Lecture</div>
+        <div class="hero-stat-sub">This year</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-value sp">300h</div>
+        <div class="hero-stat-label">Supervision</div>
+        <div class="hero-stat-sub">This year</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-cert">
+        <div class="cert-ring-lg">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5"/>
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#b8963e" stroke-width="5"
+              stroke-dasharray="188.5" stroke-dashoffset="56.6"
+              stroke-linecap="round"/>
+          </svg>
+          <div class="cert-ring-lg-inner">
+            <div class="cert-pct">70%</div>
+            <div class="cert-pct-label">done</div>
+          </div>
+        </div>
+        <div class="hero-cert-text">
+          <div class="hero-cert-title">Certification</div>
+          <div class="hero-cert-val">525 / 750 hrs</div>
+          <div class="hero-cert-sub">Swiss curriculum</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MEMBERSHIP NUDGE ─────────────────────────── -->
+<div class="membership-nudge">
+  <div class="nudge-left">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5L9.3 5.2l4.2.6-3 3 .7 4.2-3.7-2-3.7 2 .7-4.2-3-3 4.2-.6L7.5 1.5z" stroke="#7a5c1e" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    Your membership renews in <strong>14 days</strong>. Renew early to keep uninterrupted access to all courses and supervision records.
+  </div>
+  <button class="nudge-btn">Renew Membership</button>
+</div>
+
+<!-- ─── MAIN ─────────────────────────────────────── -->
+<div class="main">
+
+  <!-- CONTINUE WHERE YOU LEFT OFF -->
+  <div class="continue-banner">
+    <div class="continue-icon">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M8 5.5L16 11L8 16.5V5.5z" fill="white"/></svg>
+    </div>
+    <div class="continue-meta">
+      <div class="continue-eyebrow">Continue where you left off</div>
+      <div class="continue-title">Symbolism in Alchemy</div>
+      <div class="continue-sub">Module 4 of 5 &nbsp;·&nbsp; Lecture: The Nigredo Phase &nbsp;·&nbsp; Dr. Hans Müller</div>
+    </div>
+    <div class="continue-progress">
+      <div class="continue-pct">80% complete</div>
+      <div class="progress-bar-sm"><div class="progress-fill-sm" style="width:80%"></div></div>
+    </div>
+    <div class="continue-arrow">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN -->
+  <div class="two-col">
+
+    <!-- UPCOMING LECTURES -->
+    <div>
+      <div class="section-label">
+        Upcoming Lectures
+        <a href="#">See full schedule →</a>
+      </div>
+      <div class="lectures-list">
+
+        <!-- TODAY -->
+        <div class="lecture-card today">
+          <div class="lecture-date-block">
+            <div class="lecture-month">Oct</div>
+            <div class="lecture-day">24</div>
+          </div>
+          <div class="lecture-divider"></div>
+          <div class="lecture-info">
+            <div class="lecture-title">Individuation &amp; The Self</div>
+            <div class="lecture-meta">
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1a3 3 0 012.5 1.5C9.5 4 9 6.5 5.5 8.5 2 6.5 1.5 4 3 2.5A3 3 0 015.5 1z" stroke="currentColor" stroke-width="1.1"/></svg>
+                Main Hall / Online
+              </div>
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" stroke-width="1.1"/><path d="M5.5 3v3l1.5 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                90 mins
+              </div>
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="4" cy="3.5" r="2" stroke="currentColor" stroke-width="1"/><path d="M1 9.5c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                Dr. Marie-Louise von Franz
+              </div>
+            </div>
+          </div>
+          <div class="lecture-time-block">
+            <div class="lecture-time">09:00</div>
+            <div class="lecture-duration">90 mins</div>
+          </div>
+        </div>
+
+        <!-- OCT 26 -->
+        <div class="lecture-card">
+          <div class="lecture-date-block">
+            <div class="lecture-month">Oct</div>
+            <div class="lecture-day">26</div>
+          </div>
+          <div class="lecture-divider"></div>
+          <div class="lecture-info">
+            <div class="lecture-title">Clinical Practice: Active Imagination</div>
+            <div class="lecture-meta">
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="1" y="2" width="9" height="8" rx="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M7.5 1v2M3.5 1v2M1 5h9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                Zoom Meeting
+              </div>
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" stroke-width="1.1"/><path d="M5.5 3v3l1.5 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                120 mins
+              </div>
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="4" cy="3.5" r="2" stroke="currentColor" stroke-width="1"/><path d="M1 9.5c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                Prof. James Hollis
+              </div>
+            </div>
+          </div>
+          <div class="lecture-time-block">
+            <div class="lecture-time">14:30</div>
+            <div class="lecture-duration">120 mins</div>
+          </div>
+        </div>
+
+        <!-- NOV 2 -->
+        <div class="lecture-card">
+          <div class="lecture-date-block">
+            <div class="lecture-month">Nov</div>
+            <div class="lecture-day">2</div>
+          </div>
+          <div class="lecture-divider"></div>
+          <div class="lecture-info">
+            <div class="lecture-title">Shadow Work &amp; Projection in Practice</div>
+            <div class="lecture-meta">
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1a3 3 0 012.5 1.5C9.5 4 9 6.5 5.5 8.5 2 6.5 1.5 4 3 2.5A3 3 0 015.5 1z" stroke="currentColor" stroke-width="1.1"/></svg>
+                Main Hall
+              </div>
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4.5" stroke="currentColor" stroke-width="1.1"/><path d="M5.5 3v3l1.5 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+                90 mins
+              </div>
+              <div class="lecture-meta-item">
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="4" cy="3.5" r="2" stroke="currentColor" stroke-width="1"/><path d="M1 9.5c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                Dr. Clarissa Pinkola Estés
+              </div>
+            </div>
+          </div>
+          <div class="lecture-time-block">
+            <div class="lecture-time">10:00</div>
+            <div class="lecture-duration">90 mins</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <!-- Training Hours snapshot -->
+      <div class="section-label" style="margin-bottom:14px">Training Hours</div>
+      <div class="stats-card">
+        <div class="stats-card-header">Year to date · 2023</div>
+        <div class="stat-row">
+          <div class="stat-row-left">
+            <div class="stat-dot" style="background:var(--blue)"></div>
+            <div class="stat-name">Lecture Hours</div>
+          </div>
+          <div>
+            <div class="stat-value lc">225h</div>
+            <div class="stat-sub">12 sessions</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-row-left">
+            <div class="stat-dot" style="background:var(--green)"></div>
+            <div class="stat-name">Supervision Hours</div>
+          </div>
+          <div>
+            <div class="stat-value sp">300h</div>
+            <div class="stat-sub">48 sessions</div>
+          </div>
+        </div>
+        <a class="see-all-link" href="#">
+          View full training log
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M5 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Next supervision -->
+      <div class="section-label" style="margin-bottom:14px">Next Supervision</div>
+      <div class="stats-card">
+        <div class="mini-schedule">
+          <div class="mini-event">
+            <div class="mini-event-date">
+              <div class="mini-event-mo">Oct</div>
+              <div class="mini-event-day">28</div>
+            </div>
+            <div class="mini-event-info">
+              <div class="mini-event-title">Individual Session</div>
+              <div class="mini-event-meta">Prof. J. Hillman</div>
+            </div>
+            <div class="mini-event-time">11:00</div>
+          </div>
+          <div class="mini-event">
+            <div class="mini-event-date">
+              <div class="mini-event-mo">Nov</div>
+              <div class="mini-event-day">4</div>
+            </div>
+            <div class="mini-event-info">
+              <div class="mini-event-title">Group Supervision</div>
+              <div class="mini-event-meta">Dr. A. Samuels</div>
+            </div>
+            <div class="mini-event-time">14:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end two-col -->
+
+  <!-- ─── MY COURSES ───────────────────────────── -->
+  <div class="courses-section">
+    <div class="section-label">My Courses</div>
+
+    <div class="course-tabs">
+      <div class="course-tab active" onclick="switchTab(this,'active')">
+        Active <span class="tab-count">6</span>
+      </div>
+      <div class="course-tab" onclick="switchTab(this,'completed')">
+        Completed <span class="tab-count">4</span>
+      </div>
+      <div class="course-tab" onclick="switchTab(this,'archived')">
+        Archived <span class="tab-count">2</span>
+      </div>
+    </div>
+
+    <div class="course-grid" id="course-grid">
+
+      <!-- Card 1 -->
+      <div class="course-card">
+        <div class="course-thumb core">
+          <svg class="course-thumb-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="8"  stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="2"  fill="currentColor"/></svg>
+          <span class="course-type-badge">Core Module</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Symbolism in Alchemy</div>
+          <div class="course-instructor">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="3.5" r="2.5" stroke="currentColor" stroke-width="1.1"/><path d="M1 10c0-2.2 2-3.5 4.5-3.5S10 7.8 10 10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Dr. Hans Müller
+          </div>
+          <div class="course-progress-row">
+            <div class="course-progress-bar"><div class="course-progress-fill fill-core" style="width:80%"></div></div>
+            <span class="course-pct pct-core">80%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="course-card">
+        <div class="course-thumb seminar">
+          <svg class="course-thumb-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M14 20h12M14 14h12M14 26h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="course-type-badge">Seminar</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">The Red Book Analysis</div>
+          <div class="course-instructor">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="3.5" r="2.5" stroke="currentColor" stroke-width="1.1"/><path d="M1 10c0-2.2 2-3.5 4.5-3.5S10 7.8 10 10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Prof. Elena Rossi
+          </div>
+          <div class="course-progress-row">
+            <div class="course-progress-bar"><div class="course-progress-fill fill-seminar" style="width:35%"></div></div>
+            <span class="course-pct pct-seminar">35%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="course-card">
+        <div class="course-thumb workshop">
+          <svg class="course-thumb-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 8l3.5 7 7.5 1-5.5 5.5 1.5 7.5L20 26l-7 3.5 1.5-7.5L9 16.5l7.5-1L20 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span class="course-type-badge">Seminar</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Dreams &amp; Amplification Methods</div>
+          <div class="course-instructor">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="3.5" r="2.5" stroke="currentColor" stroke-width="1.1"/><path d="M1 10c0-2.2 2-3.5 4.5-3.5S10 7.8 10 10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Prof. Elena Rossi
+          </div>
+          <div class="course-progress-row">
+            <div class="course-progress-bar"><div class="course-progress-fill fill-workshop" style="width:35%"></div></div>
+            <span class="course-pct pct-workshop">35%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="course-card">
+        <div class="course-thumb core">
+          <svg class="course-thumb-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 10v20M10 20h20M14 14l12 12M26 14L14 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="course-type-badge">Core Module</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Intro to Analytical Psychology</div>
+          <div class="course-instructor">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="3.5" r="2.5" stroke="currentColor" stroke-width="1.1"/><path d="M1 10c0-2.2 2-3.5 4.5-3.5S10 7.8 10 10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Dr. Amelia Hartmann
+          </div>
+          <div class="course-progress-row">
+            <div class="course-progress-bar"><div class="course-progress-fill fill-core" style="width:80%"></div></div>
+            <span class="course-pct pct-core">80%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="course-card">
+        <div class="course-thumb seminar">
+          <svg class="course-thumb-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 10C14 10 10 14 10 20s4 10 10 10 10-4 10-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M26 10l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="course-type-badge">Seminar</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Symbols, Dreams &amp; Interpretation</div>
+          <div class="course-instructor">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="3.5" r="2.5" stroke="currentColor" stroke-width="1.1"/><path d="M1 10c0-2.2 2-3.5 4.5-3.5S10 7.8 10 10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Prof. Daniel Sørensen
+          </div>
+          <div class="course-progress-row">
+            <div class="course-progress-bar"><div class="course-progress-fill fill-seminar" style="width:38%"></div></div>
+            <span class="course-pct pct-seminar">38%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="course-card">
+        <div class="course-thumb elective">
+          <svg class="course-thumb-icon" width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.5"/><path d="M20 8v4M20 28v4M8 20h4M28 20h4M12 12l3 3M25 25l3 3M28 12l-3 3M15 25l-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="course-type-badge">Seminar</span>
+        </div>
+        <div class="course-body">
+          <div class="course-title">Individuation and the Modern Self</div>
+          <div class="course-instructor">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="3.5" r="2.5" stroke="currentColor" stroke-width="1.1"/><path d="M1 10c0-2.2 2-3.5 4.5-3.5S10 7.8 10 10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Prof. Elena Rossi
+          </div>
+          <div class="course-progress-row">
+            <div class="course-progress-bar"><div class="course-progress-fill fill-elective" style="width:35%"></div></div>
+            <span class="course-pct pct-elective">35%</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end course-grid -->
+
+    <div class="load-more-wrap">
+      <button class="load-more-btn">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 6.5h4M6.5 4.5v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Show older courses
+      </button>
+    </div>
+
+  </div><!-- end courses -->
+
+</div><!-- end main -->
+
+<!-- ─── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="fb">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#1a1714" stroke-width="1.1"/><circle cx="8" cy="8" r="3" stroke="#1a1714" stroke-width="1.1"/><circle cx="8" cy="8" r="1" fill="#1a1714"/></svg>
+        Center of Analytical Psychology Singapore
+      </div>
+      <p class="fd">The Center of Analytical Psychology Singapore (CAPS) is dedicated to the study and exploration of Jungian analytical psychology through courses, lectures, and dialogue in Singapore.</p>
+    </div>
+    <div>
+      <div class="fct">Quick Links</div>
+      <ul class="fl"><li>Home</li><li>About</li><li>Analytical Psychology</li><li>Courses</li><li>Contact</li></ul>
+    </div>
+    <div>
+      <div class="fct">Our Classes</div>
+      <ul class="fl"><li>Intro Courses</li><li>Lectures &amp; Seminars</li><li>Pilates</li></ul>
+    </div>
+    <div>
+      <div class="fct">Contact</div>
+      <div class="fc">+123 456 789<br>CAPSSG@mail.com<br>42 Summit Lane,<br>Rivertown, OR 9743</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function switchTab(el, tab) {
+  document.querySelectorAll('.course-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
